@@ -10,6 +10,7 @@ Fixed::Fixed(const Fixed &other) : fixedPointValue(other.fixedPointValue)
 	// copy constructor
 {
 	std::cout << "Copy constructor called" << std::endl;
+	*this = other;
 }
 
 Fixed::~Fixed(void)
@@ -20,12 +21,18 @@ Fixed &Fixed::operator=(const Fixed &other)
 {
 	std::cout << "Copy assignment operator called" << std::endl;
 	if (this != &other)
-		this->fixedPointValue = other.fixedPointValue;
+		this->fixedPointValue = other.getRawBits();
 	return (*this);
 }
 int Fixed::getRawBits(void) const
 {
+	std::cout << "getRawBits member function called" << std::endl;
+	return (this->fixedPointValue);
 }
 void Fixed::setRawBits(int const raw)
 {
+	std::cout << "setRawBits member function called" << std::endl;
+	this->fixedPointValue = raw;
 }
+
+//int Fixed::fractionalBits = 8;
