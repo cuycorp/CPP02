@@ -5,7 +5,7 @@ class Fixed
 {
   private:
 	  int fixedPointValue;
-	  static const int fractionalBits = 8;
+	  static const int fractionalBits;
 
   public:
 	  Fixed(void);               // default constructor

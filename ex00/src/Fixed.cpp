@@ -35,4 +35,4 @@ void Fixed::setRawBits(int const raw)
 	this->fixedPointValue = raw;
 }
 
-//int Fixed::fractionalBits = 8;
+const int Fixed::fractionalBits = 8;
