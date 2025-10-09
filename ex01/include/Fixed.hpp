@@ -2,6 +2,7 @@
 # define FIXED_HPP
 
 # include <cmath>
+#include <iostream>
 
 class Fixed
 {
@@ -15,12 +16,16 @@ class Fixed
 	Fixed(const int number);   // constructor that takes int
 	Fixed(const float number); // constructor that takes a float
 	~Fixed(void);
+
 	Fixed &operator=(const Fixed &other);
-	// Fixed &operator<<(const Fixed &other);
+	
 	int getRawBits(void) const;
 	void setRawBits(int const raw);
 	float toFloat(void) const;
 	int toInt(void) const;
 };
+
+//Fixed &operator<<(std::ostream& parameterCout);
+std::ostream &operator<<(std::ostream& os, const Fixed& obj);
 
 #endif

@@ -1,5 +1,5 @@
 #Executable name
-NAME = Fixed
+NAME = MoreUsefulFixed
 
 #Compiler and flags 
 CC = c++
