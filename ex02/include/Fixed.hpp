@@ -1,0 +1,49 @@
+#ifndef FIXED_HPP
+# define FIXED_HPP
+
+# include <cmath>
+# include <iostream>
+
+class Fixed
+{
+  private:
+	int fixedPointValue;
+	static const int fractionalBits;
+
+  public:
+	Fixed(void);               // default constructor
+	Fixed(const Fixed &other); // copy constructor
+	Fixed(const int number);   // constructor that takes int
+	Fixed(const float number); // constructor that takes a float
+	~Fixed(void);
+	Fixed &operator = (const Fixed &other);
+
+	// Comparison operators
+	bool operator > (const Fixed &other);
+	bool operator < (const Fixed &other);
+	bool operator >= (const Fixed &other);
+	bool operator <= (const Fixed &other);
+	bool operator == (const Fixed &other);
+	bool operator != (const Fixed &other);
+	// Arithmetic operators
+	Fixed operator + (const Fixed &other);
+	Fixed operator - (const Fixed &other);
+	Fixed operator * (const Fixed &other);
+	Fixed operator / (const Fixed &other);
+	// Increment and decrement operators
+	Fixed operator ++ (void);
+	Fixed operator ++ (int num);
+	Fixed operator -- (void);
+	Fixed operator -- (int num);
+
+	// Other class methods
+	int getRawBits(void) const;
+	void setRawBits(int const raw);
+	float toFloat(void) const;
+	int toInt(void) const;
+};
+
+// Fixed &operator<<(std::ostream& parameterCout);
+std::ostream &operator<<(std::ostream &os, const Fixed &obj);
+
+#endif
