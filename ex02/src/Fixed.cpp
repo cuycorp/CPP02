@@ -19,7 +19,8 @@ Fixed::Fixed(const int number)
 
 Fixed::Fixed(const float number)
 {
-	this->fixedPointValue = roundf(number * 256.0f);
+	//this->fixedPointValue = roundf(number * 256.0f);
+	this->fixedPointValue = roundf(number * (1 << this->fractionalBits));
 	// float conversion casted automatically
 }
 
@@ -66,43 +67,46 @@ bool Fixed::operator!=(const Fixed &other)
 // Arithmetic operators
 Fixed Fixed::operator+(const Fixed &other)
 {
-	return (Fixed(this->fixedPointValue + other.fixedPointValue));
+	return (Fixed(this->toFloat() + other.toFloat()));
 }
 Fixed Fixed::operator-(const Fixed &other)
 {
-	return (Fixed(this->fixedPointValue - other.fixedPointValue));
+	return (Fixed(this->toFloat() - other.toFloat()));
 }
 Fixed Fixed::operator*(const Fixed &other)
 {
-	return (Fixed(this->fixedPointValue * other.fixedPointValue));
+	return (Fixed(this->toFloat() * other.toFloat()));
 }
 Fixed Fixed::operator/(const Fixed &other)
 {
-	return (Fixed(this->fixedPointValue / other.fixedPointValue));
+	return (Fixed(this->toFloat() / other.toFloat()));
 }
 
 // Increment and decrement operators
 Fixed Fixed::operator++(void) // pre
 {
 	this->fixedPointValue += 1;
-	return (Fixed(this->fixedPointValue));
+	return (*this);
 }
-Fixed Fixed::operator++(int num) // post
+
+Fixed Fixed::operator++(int) // post
 {
-	this->fixedPointValue = num;
-	num += 1;
-	return (Fixed(this->fixedPointValue));
+	Fixed temp(*this);
+	this->fixedPointValue +=1;
+	return temp;
 }
+
 Fixed Fixed::operator--(void)
 {
 	this->fixedPointValue -= 1;
-	return (Fixed(this->fixedPointValue));
+	return (*this);
 }
-Fixed Fixed::operator--(int num)
+
+Fixed Fixed::operator--(int)
 {
-	this->fixedPointValue = num;
-	num -= 1;
-	return (Fixed(this->fixedPointValue));
+	Fixed temp(*this);
+	this->fixedPointValue -= 1;
+	return temp;
 }
 
 /******************** Methods ********************/

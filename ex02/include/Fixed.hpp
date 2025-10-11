@@ -16,25 +16,26 @@ class Fixed
 	Fixed(const int number);   // constructor that takes int
 	Fixed(const float number); // constructor that takes a float
 	~Fixed(void);
+	//Overload operators 
 	Fixed &operator = (const Fixed &other);
 
-	// Comparison operators
-	bool operator > (const Fixed &other);
-	bool operator < (const Fixed &other);
-	bool operator >= (const Fixed &other);
-	bool operator <= (const Fixed &other);
-	bool operator == (const Fixed &other);
-	bool operator != (const Fixed &other);
-	// Arithmetic operators
-	Fixed operator + (const Fixed &other);
-	Fixed operator - (const Fixed &other);
-	Fixed operator * (const Fixed &other);
-	Fixed operator / (const Fixed &other);
-	// Increment and decrement operators
-	Fixed operator ++ (void);
-	Fixed operator ++ (int num);
-	Fixed operator -- (void);
-	Fixed operator -- (int num);
+		// Comparison operators
+		bool operator > (const Fixed &other);
+		bool operator < (const Fixed &other);
+		bool operator >= (const Fixed &other);
+		bool operator <= (const Fixed &other);
+		bool operator == (const Fixed &other);
+		bool operator != (const Fixed &other);
+		// Arithmetic operators
+		Fixed operator + (const Fixed &other);
+		Fixed operator - (const Fixed &other);
+		Fixed operator * (const Fixed &other);
+		Fixed operator / (const Fixed &other);
+		// Increment and decrement operators
+		Fixed operator ++ (void); //pre
+		Fixed operator ++ (int); // post
+		Fixed operator -- (void); // pre
+		Fixed operator -- (int); // post
 
 	// Other class methods
 	int getRawBits(void) const;
