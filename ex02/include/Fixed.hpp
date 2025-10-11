@@ -19,29 +19,35 @@ class Fixed
 	//Overload operators 
 	Fixed &operator = (const Fixed &other);
 
-		// Comparison operators
-		bool operator > (const Fixed &other);
-		bool operator < (const Fixed &other);
-		bool operator >= (const Fixed &other);
-		bool operator <= (const Fixed &other);
-		bool operator == (const Fixed &other);
-		bool operator != (const Fixed &other);
-		// Arithmetic operators
-		Fixed operator + (const Fixed &other);
-		Fixed operator - (const Fixed &other);
-		Fixed operator * (const Fixed &other);
-		Fixed operator / (const Fixed &other);
-		// Increment and decrement operators
-		Fixed operator ++ (void); //pre
-		Fixed operator ++ (int); // post
-		Fixed operator -- (void); // pre
-		Fixed operator -- (int); // post
+	// Comparison operators
+	bool operator > (const Fixed &other);
+	bool operator < (const Fixed &other);
+	bool operator >= (const Fixed &other);
+	bool operator <= (const Fixed &other);
+	bool operator == (const Fixed &other);
+	bool operator != (const Fixed &other);
+	// Arithmetic operators
+	Fixed operator + (const Fixed &other);
+	Fixed operator - (const Fixed &other);
+	Fixed operator * (const Fixed &other);
+	Fixed operator / (const Fixed &other);
+	// Increment and decrement operators
+	Fixed operator ++ (void); //pre
+	Fixed operator ++ (int); // post
+	Fixed operator -- (void); // pre
+	Fixed operator -- (int); // post
 
 	// Other class methods
 	int getRawBits(void) const;
 	void setRawBits(int const raw);
 	float toFloat(void) const;
 	int toInt(void) const;
+
+	// min and max 
+	static Fixed& min(Fixed &other, Fixed &another);
+	static const Fixed& min(const Fixed &other, const Fixed &another);
+	static Fixed& max(Fixed &other, Fixed &another);
+	static const Fixed& max(const Fixed &other, const Fixed &another);
 };
 
 // Fixed &operator<<(std::ostream& parameterCout);

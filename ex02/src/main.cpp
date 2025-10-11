@@ -16,7 +16,7 @@ int	main(void)
 	std::cout << a << std::endl; //4
 	std::cout << b << std::endl; //5
 	std::cout << c * d << std::endl; //5
-	//std::cout << Fixed::max(a, b) << std::endl; //6
+	std::cout << Fixed::max(a, b) << std::endl; //6
 
 
 	return (0);

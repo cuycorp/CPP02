@@ -109,6 +109,36 @@ Fixed Fixed::operator--(int)
 	return temp;
 }
 
+/******************** Min and max ********************/
+Fixed& Fixed::min(Fixed &other, Fixed &another)
+{
+	if(other.toFloat() <= another.toFloat())
+		return (other);
+	else
+		return (another);
+}
+const Fixed& Fixed::min(const Fixed &other, const Fixed &another)
+{
+	if(other.toFloat() <= another.toFloat())
+		return (other);
+	else
+		return (another);
+}
+Fixed& Fixed::max(Fixed &other, Fixed &another)
+{
+	if(other.toFloat() >= another.toFloat())
+		return (other);
+	else
+		return (another);
+}
+const Fixed& Fixed::max(const Fixed &other, const Fixed &another)
+{
+	if(other.toFloat() >= another.toFloat())
+		return (other);
+	else
+		return (another);
+}
+
 /******************** Methods ********************/
 int Fixed::getRawBits(void) const
 {
