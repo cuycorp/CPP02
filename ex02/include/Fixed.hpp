@@ -20,17 +20,17 @@ class Fixed
 	Fixed &operator = (const Fixed &other);
 
 	// Comparison operators
-	bool operator > (const Fixed &other);
-	bool operator < (const Fixed &other);
-	bool operator >= (const Fixed &other);
-	bool operator <= (const Fixed &other);
-	bool operator == (const Fixed &other);
-	bool operator != (const Fixed &other);
+	bool operator > (const Fixed &other) const;
+	bool operator < (const Fixed &other) const;
+	bool operator >= (const Fixed &other) const;
+	bool operator <= (const Fixed &other) const;
+	bool operator == (const Fixed &other) const;
+	bool operator != (const Fixed &other) const;
 	// Arithmetic operators
-	Fixed operator + (const Fixed &other);
-	Fixed operator - (const Fixed &other);
-	Fixed operator * (const Fixed &other);
-	Fixed operator / (const Fixed &other);
+	Fixed operator + (const Fixed &other) const;
+	Fixed operator - (const Fixed &other) const;
+	Fixed operator * (const Fixed &other) const;
+	Fixed operator / (const Fixed &other) const;
 	// Increment and decrement operators
 	Fixed operator ++ (void); //pre
 	Fixed operator ++ (int); // post

@@ -6,9 +6,11 @@ int	main(void)
 {
 	Fixed a;
 	Fixed const b(Fixed(5.05f) * Fixed(2));
-	Fixed c(5.05f);
-	Fixed d(2);
+	Fixed const c(5.05f);
+	Fixed const d(2);
 
+	if (c > d) 
+		std::cout << "c is greater than c" << std::endl;
 	std::cout << a << std::endl; //0
 	std::cout << ++a << std::endl; //1
 	std::cout << a << std::endl; //2
