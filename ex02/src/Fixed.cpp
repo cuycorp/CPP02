@@ -84,11 +84,13 @@ Fixed Fixed::operator*(const Fixed &other) const
 }
 Fixed Fixed::operator/(const Fixed &other) const
 {
+	if (other.getRawBits() == 0)
+		return (Fixed(0));
 	return (Fixed(this->toFloat() / other.toFloat()));
 }
 
 // Increment and decrement operators
-Fixed Fixed::operator++(void) // pre
+Fixed& Fixed::operator++(void) // pre
 {
 	this->fixedPointValue += 1;
 	return (*this);
@@ -101,7 +103,7 @@ Fixed Fixed::operator++(int) // post
 	return temp;
 }
 
-Fixed Fixed::operator--(void)
+Fixed& Fixed::operator--(void)
 {
 	this->fixedPointValue -= 1;
 	return (*this);

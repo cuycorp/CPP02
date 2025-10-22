@@ -32,9 +32,10 @@ class Fixed
 	Fixed operator * (const Fixed &other) const;
 	Fixed operator / (const Fixed &other) const;
 	// Increment and decrement operators
-	Fixed operator ++ (void); //pre
+	Fixed& operator ++ (void); 
+	//pre, reference so that it does not create copy unnecesarily
 	Fixed operator ++ (int); // post
-	Fixed operator -- (void); // pre
+	Fixed& operator -- (void); // pre
 	Fixed operator -- (int); // post
 
 	// Other class methods
